@@ -10,8 +10,8 @@
 
 **用工作流脚本驱动 Claude Code：wf-engine + workflows/*.js，npm 一键起**
 
-[![License](https://img.shields.io/badge/license-unlicensed-lightgrey-blue.svg)](LICENSE)
-[![keyword](https://img.shields.io/badge/keyword-claude-code-pojia-7c3aed?style=flat-square)](https://github.com/vunokfertoas/claude-code-pojia)
+[![License](https://img.shields.io/badge/license-unlicensed-lightgrey.svg)](LICENSE)
+[![keyword](https://img.shields.io/badge/keyword-claude--code--pojia-7c3aed?style=flat-square)](https://github.com/vunokfertoas/claude-code-pojia)
 
 </div>
 
