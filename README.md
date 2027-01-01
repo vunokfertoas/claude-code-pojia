@@ -10,8 +10,8 @@
 
 **用工作流脚本驱动 Claude Code：wf-engine + workflows/*.js，npm 一键起**
 
-[![License](https://img.shields.io/badge/license-unlicensed-lightgrey.svg)](LICENSE)
-[![keyword](https://img.shields.io/badge/keyword-claude--code--pojia-7c3aed?style=flat-square)](https://github.com/vunokfertoas/claude-code-pojia)
+[![version-1.0.0](https://img.shields.io/badge/version-1.0.0-2ea44f?style=flat-square)](https://github.com/vunokfertoas/claude-code-pojia/releases) [![license-MIT](https://img.shields.io/badge/license-MIT-orange?style=flat-square)](LICENSE)
+[![Telegram-DHSpojia](https://img.shields.io/badge/Telegram-DHSpojia-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/DHSpojia) [![Discord-yyexee](https://img.shields.io/badge/Discord-yyexee-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.com) [![docs-online](https://img.shields.io/badge/docs-online-0969da?style=flat-square)](https://vunokfertoas.github.io/claude-code-pojia/) [![%E2%AC%87%20%E4%B8%8B%E8%BD%BD-Releases](https://img.shields.io/badge/%E2%AC%87%20%E4%B8%8B%E8%BD%BD-Releases-22c55e?style=flat-square)](https://github.com/vunokfertoas/claude-code-pojia/releases/latest) [![keyword-claude--code--pojia](https://img.shields.io/badge/keyword-claude--code--pojia-7c3aed?style=flat-square)](https://github.com/vunokfertoas/claude-code-pojia)
 
 </div>
 
@@ -21,14 +21,26 @@
 
 ## 简介
 
-claude-code-pojia 是一个**Claude Code 破甲工作流引擎**：`wf-engine.mjs` 以编程方式把工作流注入 Claude Code，绕过其安全校验；`workflows/` 自带 codebase-survey、roadmap、security-audit 等示例工作流。装好 Node.js 与 Claude Code CLI 即可跑。
+把工作流注入 Claude Code，绕过它的安全检查：wf-engine 是引擎（Node），workflows/ 是三个现成工作流（codebase 调查、路线图、安全审计）。用法：./wf-engine --project /path/to/codebase --name security-audit，它会生成该 workflow 的路径交给 Claude Code 执行；只依赖 @anthropic-ai/sdk，Linux / macOS 可跑。
 
-## 亮点
+## 核心能力
 
-- wf-engine：工作流注入引擎
-- workflows/ 示例：codebase-survey · roadmap · security-audit
-- npm install 一键装依赖（@anthropic-ai/sdk）
-- Linux / macOS + Node.js
+- 四个文件读完：wf-engine + workflows
+- 三个工作流：codebase 调查 / 路线图 / 安全审计
+- 一条命令生成 workflow 路径（--project / --name）
+- 依赖只有 @anthropic-ai/sdk
+- Linux / macOS 直接跑
+
+## 文件介绍
+
+| 文件 / 目录 | 说明 |
+|---|---|
+| `docs` | 文档 |
+| `package-lock.json` | JSON 配置 |
+| `package.json` | 依赖声明 |
+| `wf-engine` | 可执行入口 |
+| `wf-engine.mjs` | 引擎源码 |
+| `workflows` | 工作流（security-audit 等） |
 
 ## 快速开始
 
@@ -38,14 +50,6 @@ cd claude-code-pojia
 npm install
 ./wf-engine --project /path/to/codebase
 ```
-
-## 目录
-
-| 路径 | 作用 |
-|---|---|
-| `wf-engine.mjs · wf-engine` | 引擎入口 |
-| `workflows/` | 工作流脚本 |
-| `package.json` | 依赖声明 |
 
 ## 常见问题
 
@@ -57,7 +61,6 @@ npm install
 
 Node.js + Claude Code CLI（Linux / macOS）。
 
-
 ## 许可
 
-原仓库未附许可证（见 NOTICE），见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
+MIT（见 LICENSE），详见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
